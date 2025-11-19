@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/charliermarsh/ruff-pre-commit
+    rev: v0.0.280  # tu peux remplacer par une version plus récente
+    hooks:
+      - id: ruff
+
+  - repo: local
+    hooks:
+      - id: pytest-run
+        name: Run pytest
+        entry: pytest -q
+        language: system
+        stages: [pre-push]
